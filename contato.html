@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <title>Contato | Meu Portfólio</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sobre.html">Sobre mim</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Contato</h2>
+            <form id="formContato">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="assunto">Assunto:</label>
+                <input type="text" id="assunto" name="assunto" required>
+
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="mensagem" required></textarea>
+
+                <button type="submit">Enviar</button>
+                <p id="mensagem-sucesso" style="display: none; color: green;">Mensagem enviada com sucesso!</p>
+            </form>
+        </section>
+    </main>
+    <script>
+        const form = document.getElementById("formContato");
+        const msgSucesso = document.getElementById("mensagem-sucesso");
+        const inputs = form.querySelectorAll("input, textarea");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const nome = document.getElementById("nome").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const assunto = document.getElementById("assunto").value.trim();
+            const mensagem = document.getElementById("mensagem").value.trim();
+
+            if (nome === "" || email === "" || assunto === "" || mensagem === "") {
+                alert("Por favor, preencha todos os campos.");
+            } else {
+                msgSucesso.style.display = "block";
+                form.reset();
+            }
+        });
+        inputs.forEach(function (input) {
+            input.addEventListener("input", function () {
+                msgSucesso.style.display = "none";
+            });
+        });
+    </script>
+    <footer>
+        <p>&copy; 2025 Portfólio. Todos os direitos reservados.</p>
+    </footer>
+</body>
+
+</html>
